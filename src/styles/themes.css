@@ -1,0 +1,199 @@
+/*
+ * Các theme pastel. Mỗi theme khai báo đủ bộ biến dưới đây.
+ * Quy tắc tương phản (kiểm bằng `npm run check:contrast`):
+ *   --text, --text-muted       trên --bg, --surface, --surface-2, --sidebar-bg  >= 4.5
+ *   --on-accent                trên --accent                                   >= 4.5
+ *   --accent-ink               trên --accent-soft, --surface, --bg             >= 4.5
+ *   --danger / --success / --warning  trên phiên bản -soft tương ứng           >= 4.5
+ */
+
+:root,
+[data-theme='giay'] {
+  --bg: #fbf7f0;
+  --bg-sunken: #f3ece0;
+  --surface: #ffffff;
+  --surface-2: #f7f1e7;
+  --border: #e6dccd;
+  --border-strong: #cfc1ad;
+  --text: #2a241d;
+  --text-muted: #6a5d4e;
+  --accent: #8c3b2e;
+  --accent-hover: #74301f;
+  --on-accent: #ffffff;
+  --accent-soft: #f6e2dc;
+  --accent-ink: #7a2f23;
+  --sidebar-bg: #f3ece0;
+  --sidebar-text: #2a241d;
+  --sidebar-active: #ffffff;
+  --danger: #a12a2a;
+  --danger-soft: #fbe3e1;
+  --success: #2c6a37;
+  --success-soft: #e1f1e2;
+  --warning: #7a5200;
+  --warning-soft: #fbefcf;
+  --focus: #2b5cab;
+  --shadow: 0 1px 0 rgba(60, 40, 20, 0.06), 0 6px 18px -12px rgba(60, 40, 20, 0.35);
+}
+
+[data-theme='hong'] {
+  --bg: #fbf0f2;
+  --bg-sunken: #f5e3e7;
+  --surface: #ffffff;
+  --surface-2: #fcf4f6;
+  --border: #efd6dc;
+  --border-strong: #ddb8c1;
+  --text: #2c1d22;
+  --text-muted: #6d4e57;
+  --accent: #9c2f4f;
+  --accent-hover: #842541;
+  --on-accent: #ffffff;
+  --accent-soft: #f9dde5;
+  --accent-ink: #8a2645;
+  --sidebar-bg: #f6e1e6;
+  --sidebar-text: #2c1d22;
+  --sidebar-active: #ffffff;
+  --danger: #a12a2a;
+  --danger-soft: #fbe3e1;
+  --success: #2c6a37;
+  --success-soft: #e1f1e2;
+  --warning: #7a5200;
+  --warning-soft: #fbefcf;
+  --focus: #2b5cab;
+  --shadow: 0 1px 0 rgba(90, 30, 50, 0.06), 0 6px 18px -12px rgba(90, 30, 50, 0.35);
+}
+
+[data-theme='bacha'] {
+  --bg: #eef7f3;
+  --bg-sunken: #e0efe8;
+  --surface: #ffffff;
+  --surface-2: #f3faf6;
+  --border: #cfe5da;
+  --border-strong: #a9cdbb;
+  --text: #17271f;
+  --text-muted: #4a5f54;
+  --accent: #1f6b55;
+  --accent-hover: #175644;
+  --on-accent: #ffffff;
+  --accent-soft: #d6efe5;
+  --accent-ink: #17594a;
+  --sidebar-bg: #e0efe8;
+  --sidebar-text: #17271f;
+  --sidebar-active: #ffffff;
+  --danger: #a12a2a;
+  --danger-soft: #fbe3e1;
+  --success: #2c6a37;
+  --success-soft: #e1f1e2;
+  --warning: #7a5200;
+  --warning-soft: #fbefcf;
+  --focus: #2b5cab;
+  --shadow: 0 1px 0 rgba(20, 60, 40, 0.06), 0 6px 18px -12px rgba(20, 60, 40, 0.35);
+}
+
+[data-theme='oaihuong'] {
+  --bg: #f3f0fa;
+  --bg-sunken: #e8e2f5;
+  --surface: #ffffff;
+  --surface-2: #f7f5fc;
+  --border: #ddd5ef;
+  --border-strong: #c0b3e0;
+  --text: #211c2e;
+  --text-muted: #574e6c;
+  --accent: #5a3d9a;
+  --accent-hover: #4a3083;
+  --on-accent: #ffffff;
+  --accent-soft: #e6ddf7;
+  --accent-ink: #4f3489;
+  --sidebar-bg: #e8e2f5;
+  --sidebar-text: #211c2e;
+  --sidebar-active: #ffffff;
+  --danger: #a12a2a;
+  --danger-soft: #fbe3e1;
+  --success: #2c6a37;
+  --success-soft: #e1f1e2;
+  --warning: #7a5200;
+  --warning-soft: #fbefcf;
+  --focus: #2b5cab;
+  --shadow: 0 1px 0 rgba(40, 20, 80, 0.06), 0 6px 18px -12px rgba(40, 20, 80, 0.35);
+}
+
+[data-theme='bautroi'] {
+  --bg: #eef4fb;
+  --bg-sunken: #e0eaf6;
+  --surface: #ffffff;
+  --surface-2: #f4f8fd;
+  --border: #d2e0f0;
+  --border-strong: #a9c2e0;
+  --text: #182333;
+  --text-muted: #4a5a70;
+  --accent: #24578f;
+  --accent-hover: #1c4675;
+  --on-accent: #ffffff;
+  --accent-soft: #d9e7f8;
+  --accent-ink: #1f4c7e;
+  --sidebar-bg: #e0eaf6;
+  --sidebar-text: #182333;
+  --sidebar-active: #ffffff;
+  --danger: #a12a2a;
+  --danger-soft: #fbe3e1;
+  --success: #2c6a37;
+  --success-soft: #e1f1e2;
+  --warning: #7a5200;
+  --warning-soft: #fbefcf;
+  --focus: #8a2f6a;
+  --shadow: 0 1px 0 rgba(20, 40, 80, 0.06), 0 6px 18px -12px rgba(20, 40, 80, 0.35);
+}
+
+[data-theme='dao'] {
+  --bg: #fdf2ea;
+  --bg-sunken: #f8e5d7;
+  --surface: #ffffff;
+  --surface-2: #fdf6f0;
+  --border: #f0d9c8;
+  --border-strong: #e0bba0;
+  --text: #2b1f17;
+  --text-muted: #6b5242;
+  --accent: #9a4318;
+  --accent-hover: #823713;
+  --on-accent: #ffffff;
+  --accent-soft: #fbe0cf;
+  --accent-ink: #873a14;
+  --sidebar-bg: #f8e5d7;
+  --sidebar-text: #2b1f17;
+  --sidebar-active: #ffffff;
+  --danger: #a12a2a;
+  --danger-soft: #fbe3e1;
+  --success: #2c6a37;
+  --success-soft: #e1f1e2;
+  --warning: #7a5200;
+  --warning-soft: #fbefcf;
+  --focus: #2b5cab;
+  --shadow: 0 1px 0 rgba(80, 40, 10, 0.06), 0 6px 18px -12px rgba(80, 40, 10, 0.35);
+}
+
+/* Theme tối, vẫn giữ tông pastel ở màu nhấn. */
+[data-theme='dem'] {
+  --bg: #22232e;
+  --bg-sunken: #1b1c25;
+  --surface: #2c2e3b;
+  --surface-2: #343747;
+  --border: #3f4254;
+  --border-strong: #565a70;
+  --text: #f1eef5;
+  --text-muted: #bdb8cc;
+  --accent: #f0b8c8;
+  --accent-hover: #f6cdd9;
+  --on-accent: #2a1820;
+  --accent-soft: #4a3540;
+  --accent-ink: #f7cfdb;
+  --sidebar-bg: #1b1c25;
+  --sidebar-text: #f1eef5;
+  --sidebar-active: #2c2e3b;
+  --danger: #ffb3ad;
+  --danger-soft: #4a2a2a;
+  --success: #a8e0b0;
+  --success-soft: #26402b;
+  --warning: #f5d58a;
+  --warning-soft: #453a1e;
+  --focus: #a9c8ff;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 20px -12px rgba(0, 0, 0, 0.7);
+}
