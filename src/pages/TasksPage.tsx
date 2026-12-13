@@ -15,14 +15,16 @@ import { useData } from '@/state/dataContext';
 import { sortDepartments, sortEvents } from '@/state/selectors';
 import { useTaskEditor } from '@/state/taskEditorContext';
 import { DeptBoard } from './tasks/DeptBoard';
+import { StatusBoard } from './tasks/StatusBoard';
 import { MonthView } from './tasks/MonthView';
 import { WeekView } from './tasks/WeekView';
 
-type View = 'tuan' | 'thang' | 'ban';
+type View = 'tuan' | 'thang' | 'trang-thai' | 'ban';
 
 const VIEWS: { key: View; label: string }[] = [
   { key: 'tuan', label: 'Tuần' },
   { key: 'thang', label: 'Tháng' },
+  { key: 'trang-thai', label: 'Theo trạng thái' },
   { key: 'ban', label: 'Theo ban' },
 ];
 
@@ -78,7 +80,7 @@ export function TasksPage() {
     <div className="page page--wide">
       <PageHeader
         title="Công việc"
-        subtitle="Theo dõi việc theo tuần, tháng hoặc theo ban. Dữ liệu tự cập nhật khi người khác sửa."
+        subtitle="Theo dõi việc theo tuần, tháng, trạng thái hoặc theo ban. Kéo thẻ sang cột khác để đổi ngày, trạng thái hoặc ban."
         actions={
           <button
             type="button"
@@ -110,7 +112,7 @@ export function TasksPage() {
           ))}
         </div>
 
-        {view !== 'ban' && (
+        {(view === 'tuan' || view === 'thang') && (
           <div className="period-nav">
             <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label="Trước">
               <ChevronLeft size={18} />
@@ -177,6 +179,16 @@ export function TasksPage() {
           tasks={filtered}
           events={visibleEvents}
           onOpenWeek={(d) => setParam({ xem: null, ngay: d })}
+        />
+      )}
+      {view === 'trang-thai' && (
+        <StatusBoard
+          tasks={filtered}
+          showEvent
+          defaults={{
+            event_id: eventFilter && eventFilter !== 'chung' ? eventFilter : null,
+            department_ids: deptFilter ? [deptFilter] : [],
+          }}
         />
       )}
       {view === 'ban' && (

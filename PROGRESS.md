@@ -2,6 +2,21 @@
 
 Cập nhật lần cuối: 13/12/2026
 
+## Đã xong (v0.2.0)
+
+- [x] Việc con (checklist) cho từng công việc: bảng `subtasks` (migration `20261213120000_subtasks.sql`),
+      thêm/tick/sửa/xóa trong form công việc, hiện "3/5" ở danh sách, thẻ và timeline
+- [x] Tab Công việc của sự kiện: timeline công việc chia theo ban (thanh có tên việc, số việc con xong,
+      vạch tiến độ, vạch hôm nay, vùng ngày diễn ra sự kiện); tự xếp làn khi các việc chồng ngày
+- [x] Bảng cột dọc theo trạng thái (Chưa làm / Đang làm / Xong) thay cho danh sách nhóm ngang cũ;
+      vẫn có bảng theo ban
+- [x] Kéo thả công việc: giữa cột trạng thái (đổi trạng thái), giữa cột ban (gỡ ban cũ, thêm ban mới),
+      giữa các ngày trong xem tuần (dời hạn chót, giữ nguyên số ngày làm)
+- [x] Trang Công việc có thêm kiểu xem "Theo trạng thái" cho mọi sự kiện
+- [x] Nhân bản sự kiện: chọn tên và ngày bắt đầu mới, chọn sao chép công việc + việc con, timeline,
+      dự trù kinh phí; mọi ngày dời theo; trạng thái đặt lại từ đầu
+- [x] Dữ liệu demo đổi khóa sang `cfi.demo.v2` (có việc con và ngày bắt đầu)
+
 ## Đã xong (v0.1.0)
 
 ### Nền tảng
@@ -37,7 +52,9 @@ Cập nhật lần cuối: 13/12/2026
 
 ## Đang chờ quyết định
 
-- [ ] Đổi tên folder `_github` thành `.github` trên máy trước lần commit đầu (xem README mục 4)
+- [ ] Đổi tên folder `_github` thành `.github` (repo hiện vẫn có `_github`, CI chưa chạy; xem README mục 4)
+- [ ] Chạy migration `20261213120000_subtasks.sql` trên Supabase (nếu đã tạo database từ bản v0.1.0)
+- [ ] Kéo thả trên điện thoại: hiện chưa hỗ trợ (HTML5 drag and drop), có cần thêm thư viện hỗ trợ cảm ứng không
 - [ ] Tên chính thức của web và tên các ban thật của CLB (đang dùng 6 ban mẫu)
 - [ ] Mặc định lịch năm theo năm dương lịch hay năm học
 
@@ -45,10 +62,10 @@ Cập nhật lần cuối: 13/12/2026
 
 - [ ] Đăng nhập bằng Supabase Auth, phân quyền theo ban (yêu cầu sau)
 - [ ] Danh sách thành viên để chọn người phụ trách/người mua thay vì gõ tên
-- [ ] Nhân bản sự kiện từ sự kiện cũ (giữ công việc, timeline, dự trù, dời ngày)
 - [ ] Mẫu công việc lặp lại cho các sự kiện thường niên
 - [ ] Bình luận/nhật ký thay đổi trong từng công việc
 - [ ] Đính kèm link hóa đơn/ảnh chứng từ cho khoản giải ngân
 - [ ] Xuất báo cáo tổng kết sự kiện (PDF)
-- [ ] Kéo thả công việc giữa các cột theo ban/trạng thái
+- [ ] Kéo thanh trên timeline công việc để đổi ngày bắt đầu/hạn chót
+- [ ] Sắp xếp thứ tự thẻ trong cùng một cột bằng kéo thả
 - [ ] Nhắc việc sắp đến hạn qua email hoặc Messenger/Zalo

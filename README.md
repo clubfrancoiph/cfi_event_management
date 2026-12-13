@@ -4,7 +4,9 @@ Web quản lý công việc cho Ban Chủ nhiệm CLB Tiếng Pháp Đại học
 
 - Nhiều sự kiện chạy song song, mỗi sự kiện có công việc, timeline và dự trù kinh phí
 - Một công việc giao được cho nhiều ban; các ban thêm, sửa, xóa tùy ý
-- Theo dõi công việc theo tuần, theo tháng, theo ban; dữ liệu đồng bộ giữa các máy (Supabase Realtime)
+- Công việc có việc con (checklist); kéo thả thẻ giữa các cột trạng thái, ban, ngày
+- Timeline công việc chia theo ban trong từng sự kiện; nhân bản sự kiện cũ (dời ngày, đặt lại trạng thái)
+- Theo dõi công việc theo tuần, theo tháng, theo trạng thái, theo ban; dữ liệu đồng bộ giữa các máy (Supabase Realtime)
 - Trang tiến độ cho từng sự kiện và lịch cả năm (năm dương lịch hoặc năm học)
 - Giao diện có 7 theme pastel, chỉnh cỡ chữ, menu thu gọn và kéo đổi độ rộng
 
@@ -33,8 +35,11 @@ liệu mẫu: trang **Giao diện** > **Tạo lại dữ liệu demo**.
 2. Mở **SQL Editor** > **New query**, dán toàn bộ nội dung file
    [`supabase/migrations/20261213000000_init.sql`](supabase/migrations/20261213000000_init.sql) rồi bấm **Run**.
    File này tạo các bảng, trigger, chính sách truy cập và bật Realtime.
-3. (Không bắt buộc) Chạy tiếp [`supabase/seed.sql`](supabase/seed.sql) để có sẵn 6 ban mặc định.
-4. Vào **Project Settings** > **API**, lấy **Project URL** và khóa **anon public**.
+3. Tiếp tục chạy **lần lượt** các file còn lại trong `supabase/migrations/` theo thứ tự tên file
+   (hiện có thêm `20261213120000_subtasks.sql` cho việc con). Database đã tạo từ bản cũ thì chỉ cần
+   chạy các file mới.
+4. (Không bắt buộc) Chạy tiếp [`supabase/seed.sql`](supabase/seed.sql) để có sẵn 6 ban mặc định.
+5. Vào **Project Settings** > **API**, lấy **Project URL** và khóa **anon public**.
 
 > Nếu dùng Supabase CLI: `supabase link --project-ref <ref>` rồi `supabase db push`.
 

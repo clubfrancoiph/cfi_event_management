@@ -8,6 +8,7 @@ const EMPTY: DataState = {
   departments: [],
   events: [],
   tasks: [],
+  subtasks: [],
   timeline_items: [],
   budget_categories: [],
   budget_items: [],
@@ -139,10 +140,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
           };
           // Xóa dòng con giống ON DELETE CASCADE để giao diện khớp ngay.
           if (table === 'events') {
+            const taskIds = new Set(next.tasks.filter((t) => t.event_id === id).map((t) => t.id));
+            next.subtasks = next.subtasks.filter((s) => !taskIds.has(s.task_id));
             next.tasks = next.tasks.filter((t) => t.event_id !== id);
             next.timeline_items = next.timeline_items.filter((t) => t.event_id !== id);
             next.budget_categories = next.budget_categories.filter((c) => c.event_id !== id);
             next.budget_items = next.budget_items.filter((b) => b.event_id !== id);
+          }
+          if (table === 'tasks') {
+            next.subtasks = next.subtasks.filter((s) => s.task_id !== id);
           }
           if (table === 'budget_categories') {
             next.budget_items = next.budget_items.filter((b) => b.category_id !== id);

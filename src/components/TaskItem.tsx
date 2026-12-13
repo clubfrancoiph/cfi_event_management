@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react';
+import { Check, ListChecks } from 'lucide-react';
 import { swatch } from '@/lib/constants';
 import { formatShortDate, relativeDue } from '@/lib/date';
 import type { Task } from '@/lib/types';
@@ -16,7 +16,9 @@ interface Props {
 
 /** Một dòng công việc: tick để xong, bấm vào để sửa. */
 export function TaskItem({ task, showEvent = true, showDepartments = true, compact }: Props) {
-  const { events, departments, update } = useData();
+  const { events, departments, subtasks, update } = useData();
+  const subs = subtasks.filter((s) => s.task_id === task.id);
+  const subDone = subs.filter((s) => s.done).length;
   const editor = useTaskEditor();
   const event = task.event_id ? events.find((e) => e.id === task.event_id) : undefined;
   const overdue = isOverdue(task);
@@ -55,6 +57,11 @@ export function TaskItem({ task, showEvent = true, showDepartments = true, compa
             </span>
           )}
           {task.assignee && <span>{task.assignee}</span>}
+          {subs.length > 0 && (
+            <span className="task__subs" title="Việc con đã xong">
+              <ListChecks size={13} aria-hidden="true" /> {subDone}/{subs.length}
+            </span>
+          )}
           {task.due_date && (
             <span className={overdue ? 'task__due task__due--late' : 'task__due'}>
               {formatShortDate(task.due_date)}

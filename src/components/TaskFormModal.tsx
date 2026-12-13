@@ -5,6 +5,7 @@ import { useConfirm } from '@/state/confirmContext';
 import { useData } from '@/state/dataContext';
 import { sortDepartments, sortEvents } from '@/state/selectors';
 import { Modal } from './Modal';
+import { SubtaskChecklist, type SubtaskDraft } from './SubtaskChecklist';
 import { DeptPicker, Field } from './ui';
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
 }
 
 export function TaskFormModal({ task, defaults, onClose }: Props) {
-  const { events, departments, create, update, remove } = useData();
+  const { events, departments, create, createMany, update, remove } = useData();
   const confirm = useConfirm();
   const init = task ?? defaults ?? {};
   const [title, setTitle] = useState(init.title ?? '');
@@ -26,6 +27,7 @@ export function TaskFormModal({ task, defaults, onClose }: Props) {
   const [status, setStatus] = useState<TaskStatus>(init.status ?? 'todo');
   const [priority, setPriority] = useState<TaskPriority>(init.priority ?? 'normal');
   const [description, setDescription] = useState(init.description ?? '');
+  const [drafts, setDrafts] = useState<SubtaskDraft[]>([]);
   const [saving, setSaving] = useState(false);
 
   const onSubmit = async (e: FormEvent) => {
@@ -43,8 +45,22 @@ export function TaskFormModal({ task, defaults, onClose }: Props) {
       priority,
       description: description.trim(),
     };
-    if (task) await update('tasks', task.id, row);
-    else await create('tasks', row);
+    if (task) {
+      await update('tasks', task.id, row);
+    } else {
+      const created = await create('tasks', row);
+      if (created && drafts.length) {
+        await createMany(
+          'subtasks',
+          drafts.map((d, i) => ({
+            task_id: created.id,
+            title: d.title,
+            done: d.done,
+            sort_order: i + 1,
+          })),
+        );
+      }
+    }
     setSaving(false);
     onClose();
   };
@@ -157,6 +173,14 @@ export function TaskFormModal({ task, defaults, onClose }: Props) {
             ))}
           </select>
         </Field>
+        <div className="field field--full">
+          <span className="field__label">Việc con</span>
+          {task ? (
+            <SubtaskChecklist taskId={task.id} />
+          ) : (
+            <SubtaskChecklist drafts={drafts} onDraftsChange={setDrafts} />
+          )}
+        </div>
         <Field label="Ghi chú" full>
           <textarea
             className="input"

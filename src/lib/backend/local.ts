@@ -3,7 +3,7 @@ import { buildDemoData } from './demoData';
 import { ROW_DEFAULTS } from './defaults';
 import type { Backend, ChangeEvent } from './types';
 
-const STORAGE_KEY = 'cfi.demo.v1';
+const STORAGE_KEY = 'cfi.demo.v2';
 
 type Store = { [K in TableName]: TableMap[K][] };
 
@@ -12,6 +12,7 @@ function emptyStore(): Store {
     departments: [],
     events: [],
     tasks: [],
+    subtasks: [],
     timeline_items: [],
     budget_categories: [],
     budget_items: [],
@@ -63,10 +64,15 @@ export function createLocalBackend(): Backend {
   /** Xóa các dòng con giống ON DELETE CASCADE của Postgres. */
   const cascade = (table: TableName, id: string) => {
     if (table === 'events') {
+      const taskIds = new Set(store.tasks.filter((t) => t.event_id === id).map((t) => t.id));
+      store.subtasks = store.subtasks.filter((s) => !taskIds.has(s.task_id));
       store.tasks = store.tasks.filter((t) => t.event_id !== id);
       store.timeline_items = store.timeline_items.filter((t) => t.event_id !== id);
       store.budget_categories = store.budget_categories.filter((c) => c.event_id !== id);
       store.budget_items = store.budget_items.filter((b) => b.event_id !== id);
+    }
+    if (table === 'tasks') {
+      store.subtasks = store.subtasks.filter((s) => s.task_id !== id);
     }
     if (table === 'budget_categories') {
       store.budget_items = store.budget_items.filter((b) => b.category_id !== id);
@@ -94,7 +100,7 @@ export function createLocalBackend(): Backend {
           ({
             ...ROW_DEFAULTS[table],
             ...row,
-            id: crypto.randomUUID(),
+            id: row.id ?? crypto.randomUUID(),
             created_at: now,
             updated_at: now,
           }) as unknown as TableMap[T],

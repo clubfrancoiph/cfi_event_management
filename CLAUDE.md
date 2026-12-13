@@ -33,9 +33,17 @@ Không có `.env.local` → chạy chế độ demo (localStorage). Có `VITE_SU
 - Hộp thoại sửa công việc là global: `useTaskEditor().openTask(task)` / `.newTask(defaults)`.
 - Xác nhận xóa dùng `useConfirm()`, không dùng `window.confirm`.
 - Ô sửa trực tiếp trong bảng dùng `CellInput` (chỉ lưu khi rời ô).
+- Việc con: bảng `subtasks`. Đếm bằng `useSubtaskIndex()` (map task_id -> {done,total});
+  `taskProgress()` trả `null` khi chưa có việc con (không đoán tiến độ). Sửa trong `SubtaskChecklist`.
+- Kéo thả: `src/lib/dnd.ts` (`taskDragProps` cho thẻ, `useTaskDrop` cho cột), HTML5 thuần, không chạy
+  trên cảm ứng nên luôn giữ cách đổi khác (ô trạng thái, form). Cột bảng dùng `BoardColumn`, thẻ dùng `TaskCard`.
+- Bảng: `pages/tasks/StatusBoard.tsx`, `pages/tasks/DeptBoard.tsx` dùng chung cho trang Công việc và tab
+  Công việc của sự kiện. Timeline công việc theo ban: `pages/event/TaskTimeline.tsx`.
+- Nhân bản sự kiện: `state/duplicateEvent.ts` (`buildEventCopy`, sinh id sẵn ở client, chèn cha trước con).
+  `NewRow` cho phép truyền `id`.
 - Tùy chọn giao diện (theme, cỡ chữ, độ rộng menu) ở `PrefsProvider`, lưu localStorage, mỗi người một kiểu.
 - Router: `/`, `/su-kien`, `/su-kien/:id/:tab?` (tab: `cong-viec`, `timeline`, `kinh-phi`),
-  `/cong-viec?xem=tuan|thang|ban`, `/lich-nam?kieu=nam-hoc`, `/cac-ban`, `/giao-dien`.
+  `/cong-viec?xem=tuan|thang|trang-thai|ban`, `/lich-nam?kieu=nam-hoc`, `/cac-ban`, `/giao-dien`.
 
 ## Quy ước dữ liệu
 

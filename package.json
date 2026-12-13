@@ -1,7 +1,7 @@
 {
   "name": "cfi-workspace",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Web quản lý công việc cho Ban Chủ nhiệm CLB Tiếng Pháp Đại học Bách khoa Hà Nội",
   "type": "module",
   "engines": {

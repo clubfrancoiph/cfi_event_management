@@ -46,6 +46,13 @@ export interface Task extends Row {
   sort_order: number;
 }
 
+export interface Subtask extends Row {
+  task_id: string;
+  title: string;
+  done: boolean;
+  sort_order: number;
+}
+
 export interface TimelineItem extends Row {
   event_id: string;
   item_date: ISODate | null;
@@ -81,6 +88,7 @@ export interface TableMap {
   departments: Department;
   events: ClubEvent;
   tasks: Task;
+  subtasks: Subtask;
   timeline_items: TimelineItem;
   budget_categories: BudgetCategory;
   budget_items: BudgetItem;
@@ -92,13 +100,15 @@ export const TABLES: TableName[] = [
   'departments',
   'events',
   'tasks',
+  'subtasks',
   'timeline_items',
   'budget_categories',
   'budget_items',
 ];
 
-/** Dữ liệu khi tạo mới: không cần id và mốc thời gian. */
-export type NewRow<T extends TableName> = Partial<
-  Omit<TableMap[T], 'id' | 'created_at' | 'updated_at'>
->;
+/**
+ * Dữ liệu khi tạo mới: không cần mốc thời gian. id không bắt buộc; truyền id tự sinh
+ * (crypto.randomUUID) khi cần tham chiếu ngay tới dòng mới, ví dụ lúc nhân bản sự kiện.
+ */
+export type NewRow<T extends TableName> = Partial<Omit<TableMap[T], 'created_at' | 'updated_at'>>;
 export type RowPatch<T extends TableName> = Partial<Omit<TableMap[T], 'id' | 'created_at'>>;

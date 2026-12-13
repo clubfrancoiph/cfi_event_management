@@ -1,6 +1,7 @@
-import { ChevronLeft, MapPin, Pencil, Trash2 } from 'lucide-react';
+import { ChevronLeft, Copy, MapPin, Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
+import { DuplicateEventModal } from '@/components/DuplicateEventModal';
 import { EventFormModal } from '@/components/EventFormModal';
 import { EmptyState } from '@/components/ui';
 import { EVENT_STATUS_LABEL, swatch } from '@/lib/constants';
@@ -25,6 +26,7 @@ export function EventDetailPage() {
   const confirm = useConfirm();
   const navigate = useNavigate();
   const [editing, setEditing] = useState(false);
+  const [duplicating, setDuplicating] = useState(false);
   const event = events.find((e) => e.id === eventId);
 
   if (!event) {
@@ -85,6 +87,9 @@ export function EventDetailPage() {
           <button type="button" className="btn btn--ghost" onClick={() => setEditing(true)}>
             <Pencil size={15} /> Sửa
           </button>
+          <button type="button" className="btn btn--ghost" onClick={() => setDuplicating(true)}>
+            <Copy size={15} /> Nhân bản
+          </button>
           <button type="button" className="btn btn--danger-ghost" onClick={onDelete}>
             <Trash2 size={15} /> Xóa
           </button>
@@ -110,6 +115,9 @@ export function EventDetailPage() {
       )}
 
       {editing && <EventFormModal event={event} onClose={() => setEditing(false)} />}
+      {duplicating && (
+        <DuplicateEventModal key={event.id} event={event} onClose={() => setDuplicating(false)} />
+      )}
     </div>
   );
 }

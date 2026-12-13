@@ -665,17 +665,34 @@ a.dept-name:hover {
 .board__title h3 {
   font-size: 1rem;
 }
-.board__list {
+.board__cards {
   display: flex;
   flex-direction: column;
-  padding: 0.25rem 0.75rem;
-  background: var(--surface);
-  margin: 0.5rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  gap: 0.5rem;
+  min-height: 5rem;
+  padding: 0.6rem;
 }
 .board__empty {
-  padding: 0.6rem 0;
+  padding: 1.25rem 0.5rem;
+  text-align: center;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+.board__col.is-over {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.board__col.is-over .board__cards {
+  background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+.board--status {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(16rem, 1fr));
+}
+@media (max-width: 900px) {
+  .board--status {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .board__add {
   margin: 0 0.5rem 0.6rem;
@@ -908,4 +925,341 @@ a.dept-name:hover {
   font-size: 0.875rem;
   font-weight: 500;
   padding: 0 0.15rem;
+}
+
+.task__subs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Việc con trong form ---------- */
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.checklist__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.checklist__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.checklist__items li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.checklist__items input[type='checkbox'] {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--success);
+}
+.checklist__items li.is-done .cell-input {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.checklist__add {
+  display: flex;
+  gap: 0.4rem;
+}
+.checklist__add .input {
+  flex: 1;
+  width: auto;
+}
+
+/* ---------- Thẻ công việc trong bảng cột ---------- */
+
+.tcard {
+  position: relative;
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.6rem 0.65rem 0.65rem 0.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 var(--border);
+  cursor: grab;
+}
+.tcard:hover {
+  border-color: var(--border-strong);
+}
+.tcard[data-priority='high']:not(.tcard--done) {
+  border-left: 3px solid var(--danger);
+}
+.tcard.is-dragging,
+.draggable.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+.tcard__grip {
+  flex: none;
+  color: var(--text-muted);
+  opacity: 0.55;
+  padding-top: 0.15rem;
+}
+.tcard__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.tcard__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.tcard__title {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.tcard__title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.tcard--done .tcard__title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.tcard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.65rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.tcard__status {
+  font-weight: 600;
+}
+.tcard__status--doing {
+  color: var(--accent-ink);
+}
+.tcard__status--done {
+  color: var(--success);
+}
+.tcard__subs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.draggable {
+  cursor: grab;
+}
+.week__day.is-over {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 40%, var(--surface));
+}
+
+.card__header--pad {
+  padding: 1rem 1.25rem 0;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Timeline công việc theo ban ---------- */
+
+.gt-empty {
+  padding: 0 1.25rem 1.25rem;
+}
+.gt__scroll {
+  overflow-x: auto;
+}
+.gt__inner {
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+.gt__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.gt__gridline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--border);
+  opacity: 0.7;
+}
+.gt__event-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+}
+.gt__today {
+  position: absolute;
+  top: 1.6rem;
+  bottom: 0;
+  border-left: 2px solid var(--accent);
+  z-index: 1;
+}
+.gt__axis {
+  position: relative;
+  height: 3rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.gt__tick {
+  position: absolute;
+  bottom: 0.35rem;
+  padding-left: 0.3rem;
+  white-space: nowrap;
+}
+.gt__axis--daily .gt__tick {
+  padding-left: 0;
+  text-align: center;
+}
+.gt__month {
+  position: absolute;
+  bottom: 1.3rem;
+  left: 0.3rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.gt__event-label {
+  position: absolute;
+  top: 0.3rem;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.gt__today-pill {
+  position: absolute;
+  top: 0.15rem;
+  transform: translateX(-50%);
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 4;
+}
+.gt__group {
+  position: relative;
+  padding-top: 0.6rem;
+}
+.gt__group-title {
+  position: sticky;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 1rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  z-index: 2;
+}
+.gt__lanes {
+  position: relative;
+}
+.gt__bar {
+  position: absolute;
+  height: 1.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--c-solid);
+  border-radius: 0.55rem;
+  background: var(--c-soft);
+  color: var(--c-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: left;
+  overflow: hidden;
+  z-index: 2;
+}
+.gt__bar:hover {
+  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--c-solid) 60%, transparent);
+}
+.gt__bar--doing {
+  background: var(--c-solid);
+  color: #fff;
+}
+.gt__bar--done {
+  border-style: dashed;
+}
+.gt__bar--done .gt__bar-title {
+  text-decoration: line-through;
+}
+.gt__bar--short {
+  overflow: visible;
+  padding: 0;
+}
+.gt__bar-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gt__count {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--c-ink);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.gt__outside {
+  position: absolute;
+  left: calc(100% + 0.4rem);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 11.5rem;
+  color: var(--text);
+}
+.gt__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--c-ink);
+  border-radius: 0 3px 3px 0;
+}
+.gt__bar--doing .gt__progress {
+  background: #fff;
+}
+.gt__bar--short .gt__progress {
+  bottom: 0;
+  border-radius: 0 0 0 0.55rem;
+}
+.gt__legend {
+  padding: 0.6rem 1.25rem 0.9rem;
+  border-top: 1px solid var(--border);
 }

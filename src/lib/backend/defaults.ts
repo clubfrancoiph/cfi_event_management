@@ -28,6 +28,7 @@ export const ROW_DEFAULTS: Defaults = {
     priority: 'normal',
     sort_order: 0,
   },
+  subtasks: { task_id: '', title: '', done: false, sort_order: 0 },
   timeline_items: {
     event_id: '',
     item_date: null,

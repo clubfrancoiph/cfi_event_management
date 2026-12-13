@@ -128,6 +128,77 @@ export function buildDemoData(): Store {
     task(null, 'Cập nhật quỹ CLB tháng này', [tc], 6, 'doing'),
   ];
 
+  // Số ngày làm trước hạn chót, để timeline công việc có thanh dài ngắn khác nhau.
+  const durations: Record<string, number> = {
+    'Chốt kịch bản chương trình': 6,
+    'Đặt hội trường và xin giấy phép': 5,
+    'Thiết kế poster và bộ nhận diện': 5,
+    'Đăng bài mở đăng ký tham dự': 2,
+    'Liên hệ nhà tài trợ quà tặng': 8,
+    'Mua đồ trang trí': 3,
+    'Tập văn nghệ': 7,
+    'Lên danh sách khách mời': 4,
+    'Soạn form đăng ký': 3,
+    'Đăng bài tuyển thành viên': 2,
+    'Lập bộ câu hỏi phỏng vấn': 5,
+    'Xếp lịch phỏng vấn': 3,
+  };
+  for (const x of tasks) {
+    const d = durations[x.title];
+    if (d && x.due_date) x.start_date = addDays(x.due_date, -d);
+  }
+
+  const checklists: Record<string, [string, boolean][]> = {
+    'Chốt kịch bản chương trình': [
+      ['Khung chương trình', true],
+      ['Lời dẫn MC tiếng Việt', true],
+      ['Lời dẫn MC tiếng Pháp', true],
+      ['Kịch bản trò chơi', false],
+      ['Duyệt với Ban Chủ nhiệm', false],
+    ],
+    'Thiết kế poster và bộ nhận diện': [
+      ['Moodboard', true],
+      ['Poster chính', true],
+      ['Ảnh bìa sự kiện', false],
+      ['Backdrop sân khấu', false],
+    ],
+    'Đặt hội trường và xin giấy phép': [
+      ['Gửi đơn mượn hội trường', true],
+      ['Xin xác nhận của Đoàn trường', false],
+      ['Đặt cọc âm thanh', false],
+    ],
+    'Liên hệ nhà tài trợ quà tặng': [
+      ['Lập danh sách nhà tài trợ', true],
+      ['Gửi thư mời tài trợ', false],
+      ['Gọi điện xác nhận', false],
+    ],
+    'Tập văn nghệ': [
+      ['Chọn tiết mục', true],
+      ['Buổi tập 1', false],
+      ['Buổi tập 2', false],
+      ['Tổng duyệt', false],
+    ],
+    'Lên danh sách khách mời': [
+      ['Thầy cô Viện Ngoại ngữ', true],
+      ['Cựu thành viên', true],
+    ],
+    'Soạn form đăng ký': [
+      ['Câu hỏi thông tin', true],
+      ['Câu hỏi động lực', true],
+      ['Thử form', true],
+    ],
+  };
+  const subtasks = tasks.flatMap((x) =>
+    (checklists[x.title] ?? []).map(([title, done], i) => ({
+      ...ROW_DEFAULTS.subtasks,
+      ...meta(),
+      task_id: x.id,
+      title,
+      done,
+      sort_order: i + 1,
+    })),
+  );
+
   const tl = (
     event_id: string,
     item_date: string,
@@ -220,5 +291,5 @@ export function buildDemoData(): Store {
     item(gifts, 'Quà bốc thăm', 15, 'phần', 50000, 'Minh Anh', 7, 'buying', 'advanced', 1),
   ];
 
-  return { departments, events, tasks, timeline_items, budget_categories, budget_items };
+  return { departments, events, tasks, subtasks, timeline_items, budget_categories, budget_items };
 }

@@ -1,5 +1,5 @@
 import { today } from '@/lib/date';
-import type { BudgetItem, ClubEvent, Department, Task } from '@/lib/types';
+import type { BudgetItem, ClubEvent, Department, Subtask, Task } from '@/lib/types';
 
 export function sortEvents(events: ClubEvent[]): ClubEvent[] {
   return [...events].sort(
@@ -97,4 +97,31 @@ export function budgetSummary(items: BudgetItem[]): BudgetSummary {
     if (item.disbursement_status === 'advanced') s.advanced += amount;
   }
   return s;
+}
+
+export interface SubtaskCount {
+  done: number;
+  total: number;
+}
+
+/** Đếm việc con theo từng công việc: task_id -> { done, total }. */
+export function subtaskIndex(subtasks: Subtask[]): Map<string, SubtaskCount> {
+  const map = new Map<string, SubtaskCount>();
+  for (const s of subtasks) {
+    const c = map.get(s.task_id) ?? { done: 0, total: 0 };
+    c.total += 1;
+    if (s.done) c.done += 1;
+    map.set(s.task_id, c);
+  }
+  return map;
+}
+
+/**
+ * Phần trăm tiến độ của một công việc theo việc con. Việc đã xong luôn là 100.
+ * Trả về null khi chưa chia việc con (không đoán tiến độ).
+ */
+export function taskProgress(task: Task, count?: SubtaskCount): number | null {
+  if (task.status === 'done') return 100;
+  if (count && count.total > 0) return Math.round((count.done / count.total) * 100);
+  return null;
 }
